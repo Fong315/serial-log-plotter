@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Serial Log Plotter · 串口绘图</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header><strong>∿ SERIAL / LOG PLOTTER</strong>LOCAL ONLY</header>
+    <h1>把串口日志画成曲线</h1>
+    <p>粘贴传感器输出，按采样顺序查看变化。数据只在当前页面处理。</p>
+    <section>
+      <div class="row">
+        <select id="field" aria-label="选择通道"></select
+        ><button class="primary" id="save">导出当前通道 CSV</button>
+      </div>
+      <output id="info" aria-live="polite"></output>
+      <div id="plot"></div>
+    </section>
+    <label
+      >原始日志 · 每行一次采样<textarea
+        id="raw"
+        rows="6"
+        spellcheck="false"
+        maxlength="500000"
+      ></textarea>
+    </label>
+    <div class="row">
+      <button id="example">温湿度示例</button><button id="adc">ADC 示例</button
+      ><button id="clear">清空</button>
+    </div>
+    <p>
+      <small
+        >支持 temp=24.5 hum:60 或纯数字列 25,60。单次最多 50
+        万字符。没有当前通道的行会断开曲线。横轴为原始行号。</small
+      >
+    </p>
+    <footer>
+      <a href="https://github.com/Fong315/serial-log-plotter">GitHub ↗</a
+      >Fong315 / MIT
+    </footer>
+  </main>
+  <script src="parse.js"></script>
+  <script src="ui.js"></script>
+</html>
