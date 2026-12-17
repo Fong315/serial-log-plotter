@@ -28,3 +28,6 @@ test("csv", () => assert.equal(csv([[1, -2]]), "line,value\r\n1,-2\r\n"));
 test("limit", () => assert.throws(() => parse("a".repeat(500001)), RangeError));
 test("channel limit", () =>
   assert.throws(() => parse("1 ".repeat(65)), RangeError));
+test("long malformed numeric input", () => {
+  assert.equal(parse("1".repeat(100000) + "V").size, 0);
+});

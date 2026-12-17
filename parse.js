@@ -1,4 +1,4 @@
-const numberPattern = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+const numberPattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 function parse(raw) {
   if (raw.length > 500000) throw RangeError("请将日志拆分至 50 万字符以内");
   const channels = new Map();
