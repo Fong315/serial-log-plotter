@@ -106,6 +106,15 @@ get("example").onclick = () =>
       " hum=" +
       (58 + 4 * Math.cos(i / 8)).toFixed(1),
   );
+get("mcu51").onclick = () =>
+  load(
+    (i) =>
+      "H:" +
+      Math.round(60 + 4 * Math.sin(i / 8)) +
+      "% T:" +
+      Math.round(23 + i / 16) +
+      "C",
+  );
 get("adc").onclick = () =>
   load((i) => Math.round(1900 + 1200 * Math.sin(i / 4) + 100 * Math.cos(i)));
 get("clear").onclick = () => {

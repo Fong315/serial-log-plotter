@@ -31,3 +31,22 @@ test("channel limit", () =>
 test("long malformed numeric input", () => {
   assert.equal(parse("1".repeat(100000) + "V").size, 0);
 });
+test("8051 humidity and temperature remain distinct", () => {
+  const data = parse("H:55% T:24C\r\nH:60% T:25C");
+  assert.deepEqual(data.get("H (%)"), [
+    [1, 55],
+    [2, 60],
+  ]);
+  assert.deepEqual(data.get("T (°C)"), [
+    [1, 24],
+    [2, 25],
+  ]);
+});
+test("Celsius spellings normalize without mixing unitless readings", () => {
+  const data = parse("x=-1°C\nx=20℃\nx=0\nx=C");
+  assert.deepEqual(data.get("x (°C)"), [
+    [1, -1],
+    [2, 20],
+  ]);
+  assert.deepEqual(data.get("x"), [[3, 0]]);
+});

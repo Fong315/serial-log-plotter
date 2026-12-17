@@ -14,7 +14,15 @@ function parse(raw) {
       for (const [, key, v] of line.matchAll(
         /(?:^|[,;\s])([a-z_][\w.-]*)\s*[:=]\s*([^,;\s]+)/gi,
       )) {
-        if (numberPattern.test(v)) row.set(key, Number(v));
+        // The 8051 smart-home lab prints H:55% T:24C. Keep units in channel names.
+        const unit = v.match(/(?:°C|℃|C|%)$/u)?.[0] || "";
+        const numeric = unit ? v.slice(0, -unit.length) : v;
+        if (numberPattern.test(numeric)) {
+          const label = unit
+            ? key + " (" + (unit === "%" ? "%" : "°C") + ")"
+            : key;
+          row.set(label, Number(numeric));
+        }
       }
     for (const [key, value] of row) {
       if (!Number.isFinite(value)) continue;
